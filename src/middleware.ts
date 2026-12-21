@@ -14,7 +14,7 @@ const BYPASS_PREFIXES = [
 
 export function middleware(request: NextRequest) {
   const host = (request.headers.get("host") || "").toLowerCase().split(":")[0];
-  if (!host.startsWith("jlpt.")) {
+  if (!host.startsWith("jp.")) {
     return NextResponse.next();
   }
 
@@ -28,7 +28,7 @@ export function middleware(request: NextRequest) {
   }
 
   const url = request.nextUrl.clone();
-  url.pathname = pathname === "/" ? "/jlpt" : `/jlpt${pathname}`;
+  url.pathname = pathname === "/" ? "/jp" : `/jp${pathname}`;
   return NextResponse.rewrite(url);
 }
 
