@@ -5,9 +5,9 @@ Unified Next.js App Router project serving both the main **Sekaipedia-style Band
 ## Local Development
 
 ```bash
-npm install
+bun install
 cp .env.example .env.local
-npm run dev
+bun run dev
 ```
 
 One dev server runs both hosts:
@@ -18,20 +18,21 @@ One dev server runs both hosts:
 ## Verification
 
 ```bash
-npm run typecheck
-npm run build
+bun run typecheck
+bun run test:jp
+bun run build
 ```
 
 ## Deploy to Vercel (Single Project, Dual Domains)
 
-Use Node.js 24 for Vercel Functions. The JP routes share a large read-only
-SQLite database and can be bundled together on Node. Bun is still used for
-local development, tests, and ingestion.
+Vercel Functions use Bun 1.x. The JP API bundle includes only
+`data/processed/japanese.sqlite.gz` for the dictionary. The first query on
+each instance decompresses it into a read-only in-memory SQLite database.
+Later queries reuse that connection. Local development uses the raw SQLite file.
 
-After rebuilding the dictionary, run `node scripts/ensure-db.mjs --compress`
-and include `data/processed/japanese.sqlite.gz` with the deployment. The build
-restores the database when the raw file is absent or is a Git LFS pointer.
-Use a source deployment so Vercel builds the project on Linux.
+After rebuilding the dictionary, run `bun scripts/ensure-db.mjs --compress`
+and include the updated archive in the deployment. Use a source deployment
+so Vercel builds the project on Linux.
 
 1. Push this repository to GitHub.
 2. Import the repository in [Vercel](https://vercel.com/new) (framework preset: **Next.js**).

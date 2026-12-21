@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import {
   closeAllDbs,
   getCanonicalDb,
+  getCanonicalDbPath,
   renderSvgFromStrokes,
 } from "../../src/lib/jp/db/sqlite";
+import { isBunRuntime } from "../../src/lib/jp/db/sqlite-driver";
 import type { StrokePath } from "../../src/lib/jp/db/types";
 
 describe("data-pipeline: canonical japanese.sqlite integrity", () => {
@@ -12,6 +14,13 @@ describe("data-pipeline: canonical japanese.sqlite integrity", () => {
 
   after(() => {
     closeAllDbs();
+  });
+
+  it("reuses the canonical connection and selects the archive on Vercel Bun", () => {
+    assert.equal(getCanonicalDb(), db);
+    if (process.env.VERCEL === "1" && isBunRuntime() && !process.env.JP_CANONICAL_DB_PATH) {
+      assert.match(getCanonicalDbPath(), /japanese\.sqlite\.gz$/);
+    }
   });
 
   it("opens read-only and refuses write mutations", () => {

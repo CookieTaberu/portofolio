@@ -1,5 +1,5 @@
 /**
- * Ensures `data/processed/japanese.sqlite` exists before Next.js builds.
+ * Vercel packages the gzip archive. Local builds use the raw SQLite file.
  *
  * - Default mode (build/prebuild): if `japanese.sqlite` is missing, empty, or a Git LFS pointer
  *   and `japanese.sqlite.gz` exists, stream-decompresses it into place.
@@ -46,6 +46,14 @@ async function compressDb() {
 }
 
 async function ensureDb() {
+  if (process.env.VERCEL === "1") {
+    if (!fs.existsSync(gzPath) || !fs.statSync(gzPath).size) {
+      throw new Error("Missing japanese.sqlite.gz. Run bun scripts/ensure-db.mjs --compress before deploying.");
+    }
+    console.log("[ensure-db] Using compressed SQLite archive on Vercel.");
+    return;
+  }
+
   if (hasDatabase(rawPath)) {
     const rawMb = (fs.statSync(rawPath).size / 1048576).toFixed(2);
     console.log(`[ensure-db] japanese.sqlite present (${rawMb} MB), skipping unpack.`);

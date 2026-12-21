@@ -5,10 +5,10 @@ const nextConfig = {
   },
   serverExternalPackages: ["bun:sqlite", "node:sqlite"],
   outputFileTracingIncludes: {
-    "/api/jp/**": ["./data/processed/japanese.sqlite"],
+    "/api/jp/**": ["./data/processed/japanese.sqlite.gz"],
   },
   outputFileTracingExcludes: {
-    "/api/jp/**": ["./data/processed/learner.sqlite*", "./data/processed/*.gz"],
+    "/api/jp/**": ["./data/processed/japanese.sqlite", "./data/processed/learner.sqlite"],
   },
 };
 

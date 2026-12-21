@@ -9,7 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { openSqliteDatabase, type SqliteDatabase } from "./sqlite-driver";
+import { isBunRuntime, openSqliteDatabase, type SqliteDatabase } from "./sqlite-driver";
 import { LEARNER_SCHEMA_SQL } from "./learner-schema";
 import type { StrokePath } from "./types";
 
@@ -44,6 +44,9 @@ function getCache(): JpDbGlobalCache {
 export function getCanonicalDbPath(): string {
   if (process.env.JP_CANONICAL_DB_PATH) {
     return path.resolve(process.env.JP_CANONICAL_DB_PATH);
+  }
+  if (process.env.VERCEL === "1" && isBunRuntime()) {
+    return path.resolve(process.cwd(), "data/processed/japanese.sqlite.gz");
   }
   return path.resolve(process.cwd(), "data/processed/japanese.sqlite");
 }

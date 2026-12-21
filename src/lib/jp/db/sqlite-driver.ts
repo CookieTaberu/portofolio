@@ -6,6 +6,7 @@
  * `undefined` (never `null`) on no match across both runtimes.
  */
 
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 export type SqliteParam = string | number | bigint | Uint8Array | null;
@@ -67,14 +68,21 @@ export function openSqliteDatabase(
 
   if (isBunRuntime()) {
     const mod = runtimeRequire("bun:sqlite") as {
-      Database: new (
-        filename: string,
-        options?: { readonly?: boolean; create?: boolean }
-      ) => BunSqliteDatabase;
+      Database: {
+        new (filename: string, options?: { readonly?: boolean; create?: boolean }): BunSqliteDatabase;
+        deserialize(bytes: Uint8Array, options: { readonly: boolean }): BunSqliteDatabase;
+      };
     };
-    const db = readOnly
-      ? new mod.Database(dbPath, { readonly: true })
-      : new mod.Database(dbPath, { create: true });
+    let db: BunSqliteDatabase;
+    if (readOnly && dbPath.endsWith(".gz")) {
+      // The canonical connection is cached per instance. Never unpack into the deployment.
+      const { Bun } = globalThis as typeof globalThis & {
+        Bun: { gunzipSync(data: Uint8Array): Uint8Array };
+      };
+      db = mod.Database.deserialize(Bun.gunzipSync(readFileSync(dbPath)), { readonly: true });
+    } else {
+      db = new mod.Database(dbPath, readOnly ? { readonly: true } : { create: true });
+    }
 
     return {
       exec(sql: string) {
