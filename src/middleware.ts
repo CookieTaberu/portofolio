@@ -14,7 +14,7 @@ const BYPASS_PREFIXES = [
 
 export function middleware(request: NextRequest) {
   const host = (request.headers.get("host") || "").toLowerCase().split(":")[0];
-  if (!host.startsWith("jp.")) {
+  if (!host.startsWith("jlpt.")) {
     return NextResponse.next();
   }
 
