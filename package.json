@@ -2,9 +2,12 @@
   "name": "tatak-portfolio",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "bun --bun next dev",
-    "build": "next build",
+    "build": "node scripts/ensure-db.mjs && next build",
     "start": "bun --bun next start",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",

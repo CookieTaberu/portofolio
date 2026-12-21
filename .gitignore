@@ -41,6 +41,7 @@ Thumbs.db
 /japanese
 /data/staging
 /data/learner
+/data/processed/japanese.sqlite
 /data/processed/*.sqlite-shm
 /data/processed/*.sqlite-wal
 /data/processed/japanese.sqlite

@@ -24,6 +24,15 @@ npm run build
 
 ## Deploy to Vercel (Single Project, Dual Domains)
 
+Use Node.js 24 for Vercel Functions. The JP routes share a large read-only
+SQLite database and can be bundled together on Node. Bun is still used for
+local development, tests, and ingestion.
+
+After rebuilding the dictionary, run `node scripts/ensure-db.mjs --compress`
+and include `data/processed/japanese.sqlite.gz` with the deployment. The build
+restores the database when the raw file is absent or is a Git LFS pointer.
+Use a source deployment so Vercel builds the project on Linux.
+
 1. Push this repository to GitHub.
 2. Import the repository in [Vercel](https://vercel.com/new) (framework preset: **Next.js**).
 3. Add environment variables:

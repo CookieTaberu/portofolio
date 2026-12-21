@@ -1,0 +1,16 @@
+# Exclude raw large sources, build outputs, and uncompressed SQLite (use .gz instead)
+/node_modules
+/.next
+/out
+/japanese
+/data/staging
+/data/learner
+/data/processed/japanese.sqlite
+/data/processed/learner.sqlite
+/data/processed/*.sqlite-shm
+/data/processed/*.sqlite-wal
+/data/processed/*.tmp
+.env
+.env*.local
+.DS_Store
+Thumbs.db
