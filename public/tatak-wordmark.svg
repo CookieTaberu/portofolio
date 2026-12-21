@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Tatak Asfarian Kurniadi</title>
+  <desc id="d">タタク・アスファリアン・クルニアディ — Full-stack developer wordmark in cobalt-blue and crimson-red calligraphic serif lettering on a pastel watercolor title card.</desc>
+  <defs>
+    <linearGradient id="vbr" x1="0.3" y1="0" x2="0.7" y2="1"><stop offset="0.4" stop-color="#1658A8"/><stop offset="0.64" stop-color="#C82337"/></linearGradient>
+    <linearGradient id="vrb" x1="0.7" y1="0" x2="0.3" y2="1"><stop offset="0.4" stop-color="#C82337"/><stop offset="0.64" stop-color="#1658A8"/></linearGradient>
+    <linearGradient id="hbr" x1="0" y1="0.3" x2="1" y2="0.7"><stop offset="0.36" stop-color="#1658A8"/><stop offset="0.64" stop-color="#C82337"/></linearGradient>
+    <linearGradient id="hrb" x1="0" y1="0.7" x2="1" y2="0.3"><stop offset="0.36" stop-color="#C82337"/><stop offset="0.64" stop-color="#1658A8"/></linearGradient>
+    <linearGradient id="sw1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="760" y2="230"><stop offset="0" stop-color="#1658A8"/><stop offset="1" stop-color="#C82337"/></linearGradient>
+    <linearGradient id="sw2" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="760" y2="0"><stop offset="0" stop-color="#C82337"/><stop offset="1" stop-color="#1658A8"/></linearGradient>
+    <radialGradient id="mint"><stop offset="0" stop-color="#BFEBD6" stop-opacity="0.7"/><stop offset="1" stop-color="#BFEBD6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="butter"><stop offset="0" stop-color="#FFF1B8" stop-opacity="0.75"/><stop offset="1" stop-color="#FFF1B8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sakura"><stop offset="0" stop-color="#FFC8E2" stop-opacity="0.65"/><stop offset="1" stop-color="#FFC8E2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sky"><stop offset="0" stop-color="#BCDCFF" stop-opacity="0.7"/><stop offset="1" stop-color="#BCDCFF" stop-opacity="0"/></radialGradient>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0H8M0 0V8" stroke="#1658A8" stroke-opacity="0.07" stroke-width="0.5" fill="none"/>
+    </pattern>
+    <clipPath id="card"><rect width="880" height="300"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="880" height="300" fill="#FCFBF8"/>
+    <rect width="880" height="300" fill="url(#hatch)"/>
+  <g transform="translate(60 6)">
+    <g>
+      <ellipse cx="90" cy="70" rx="170" ry="120" fill="url(#mint)"/>
+      <ellipse cx="660" cy="52" rx="170" ry="110" fill="url(#butter)"/>
+      <ellipse cx="400" cy="150" rx="260" ry="110" fill="url(#sakura)"/>
+      <ellipse cx="610" cy="190" rx="170" ry="100" fill="url(#sky)"/>
+    </g>
+    <text x="280.2" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#vrb)">タ</text>
+    <text x="300.2" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#hbr)">タ</text>
+    <text x="320.1" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#vrb)">ク</text>
+    <text x="340.1" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#hrb)">・</text>
+    <text x="360" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#vbr)">ア</text>
+    <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#hrb)">ス</text>
+    <text x="400" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#vbr)">フ</text>
+    <text x="419.9" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#vrb)">ァ</text>
+    <text x="439.9" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#hbr)">リ</text>
+    <text x="459.8" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#vrb)">ア</text>
+    <text x="479.8" y="30" text-anchor="middle" font-size="13" font-weight="400" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', serif" fill="url(#hrb)">ン</text>
+    <text x="105.2" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vbr)">T</text>
+    <text x="157.9" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vrb)">a</text>
+    <text x="196.3" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#hbr)">t</text>
+    <text x="234.7" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vrb)">a</text>
+    <text x="282.8" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#hrb)">k</text>
+    
+    <text x="368.8" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vbr)">A</text>
+    <text x="422.4" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#hrb)">s</text>
+    <text x="458.6" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vbr)">f</text>
+    <text x="497.4" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vrb)">a</text>
+    <text x="538.6" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#hbr)">r</text>
+    <text x="571.5" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vrb)">i</text>
+    <text x="608.6" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#hrb)">a</text>
+    <text x="658" y="114" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vbr)">n</text>
+    <text x="253.7" y="202" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vrb)">K</text>
+    <text x="314.2" y="202" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#hrb)">u</text>
+    <text x="359.5" y="202" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vbr)">r</text>
+    <text x="404.8" y="202" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#hrb)">n</text>
+    <text x="446" y="202" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vbr)">i</text>
+    <text x="483" y="202" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vrb)">a</text>
+    <text x="532.5" y="202" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#hbr)">d</text>
+    <text x="573.7" y="202" text-anchor="middle" font-size="92" font-weight="400" font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" fill="url(#vrb)">i</text>
+    <g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="url(#sw1)">
+      <path d="M82.7,57.3 C68.7,51.3 54.7,61.3 60.7,73.3 C65.7,82.3 77.7,77.3 74.7,68.3 C72.7,63.3 66.7,65.3 67.7,69.3"/>
+      <path d="M340.6,112 C330.6,118 318.6,126 326.6,133 C332.6,138 342.6,131 337.6,126 C334.6,123 330.6,126 332.6,129"/>
+    </g>
+    <g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="url(#sw2)">
+      <path d="M284.6,200 C294.6,206 306.6,214 298.6,221 C292.6,226 282.6,219 287.6,214 C290.6,211 294.6,214 292.6,217"/>
+      <path d="M259.5,208 C219.5,218 185.5,200 201.5,184 C211.5,175 227.5,184 221.5,192"/>
+    </g>
+    <g fill="url(#sw1)" opacity="0.9">
+      <path d="M157.9,122 L161.3,127 L157.9,134 L154.5,127 Z"/>
+      <path d="M608.6,122 L612,127 L608.6,134 L605.2,127 Z"/>
+    </g>
+    <g fill="url(#sw2)" opacity="0.9"><path d="M483,211 L486.4,216 L483,223 L479.6,216 Z"/></g>
+  </g>
+    <g font-family="Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="2.4" fill="#1658A8" text-anchor="middle">
+      <text x="440" y="262">Full-stack developer:</text>
+      <text x="440" y="282">Building structured web systems in Semarang while studying Japanese and appreciating quiet craft.</text>
+    </g>
+  </g>
+</svg>

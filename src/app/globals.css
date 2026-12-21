@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg-paper: #F6F5F0;
+  --bg-surface: #EFECE4;
+  --bg-card: #FAF9F5;
+  --fg-ink: #18222F;
+  --fg-muted: #526071;
+  --fg-subtle: #7B8794;
+  --border-line: #D8D5CA;
+  --border-strong: #18222F;
+  --accent-sea: #35637E;
+  --accent-sea-soft: #E3ECF1;
+  --accent-amber: #C86D3B;
+  --accent-amber-soft: #F5E6DC;
+  --accent-enoden: #2E6B56;
+  --accent-enoden-soft: #E1EFE9;
+  --aobuta-blue: #1658A8;
+  --aobuta-red: #C82337;
+  --aobuta-card: #FCFBF8;
+  --mygo-blue: #2B7CB3;
+  --mygo-blue-soft: #E3F0F8;
+  --bandori-rose: #D63A6F;
+  --bandori-rose-soft: #FBE6EE;
+  --pillar-kanji: #2B7CB3;
+  --pillar-vocab: #D96B4F;
+  --pillar-grammar: #2C8A78;
+  --pillar-reading: #4B5CB3;
+  --pillar-mastery: #5C8A38;
+}
+
+.jp-study-scope {
+  --bg-paper: #F5F7FA;
+  --bg-surface: #EBF0F5;
+  --bg-card: #FFFFFF;
+  --fg-ink: #151E2B;
+  --fg-muted: #4C5D70;
+  --fg-subtle: #738498;
+  --border-line: #D4DCE5;
+  --border-strong: #151E2B;
+  --mygo-blue: #2B7CB3;
+  --mygo-blue-soft: #E2F0FA;
+}
+
+[data-theme="night"],
+[data-theme="night"] .jp-study-scope {
+  color-scheme: dark;
+  --bg-paper: #0F1622;
+  --bg-surface: #151F2E;
+  --bg-card: #121B29;
+  --fg-ink: #EDF2F7;
+  --fg-muted: #9BAAC0;
+  --fg-subtle: #6E8098;
+  --border-line: #253449;
+  --border-strong: #EDF2F7;
+  --mygo-blue: #63B6EB;
+  --mygo-blue-soft: #172D42;
+  --bandori-rose: #F07AA1;
+  --bandori-rose-soft: #331C27;
+  --pillar-kanji: #63B6EB;
+  --pillar-vocab: #F0937A;
+  --pillar-grammar: #5CC3AE;
+  --pillar-reading: #95A3F2;
+  --pillar-mastery: #92C667;
+}
+
+[data-theme="dusk"] {
+  color-scheme: dark;
+  --bg-paper: #121923;
+  --bg-surface: #182230;
+  --bg-card: #16202C;
+  --fg-ink: #EAE8E1;
+  --fg-muted: #9AA7B8;
+  --fg-subtle: #6E7D90;
+  --border-line: #283546;
+  --border-strong: #EAE8E1;
+  --accent-sea: #73A9C6;
+  --accent-sea-soft: #1D3142;
+  --accent-amber: #E08B58;
+  --accent-amber-soft: #31231C;
+  --accent-enoden: #6DB59B;
+  --accent-enoden-soft: #193029;
+  --aobuta-blue: #6CA8F0;
+  --aobuta-red: #EC6475;
+  --aobuta-card: #151F2B;
+  --mygo-blue: #5EB2E6;
+  --mygo-blue-soft: #172B3B;
+  --bandori-rose: #F07AA1;
+  --bandori-rose-soft: #331C27;
+}
+
+@theme inline {
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-ink: var(--fg-ink);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-line: var(--border-line);
+  --color-strong: var(--border-strong);
+  --color-sea: var(--accent-sea);
+  --color-sea-soft: var(--accent-sea-soft);
+  --color-amber: var(--accent-amber);
+  --color-amber-soft: var(--accent-amber-soft);
+  --color-enoden: var(--accent-enoden);
+  --color-enoden-soft: var(--accent-enoden-soft);
+  --color-aobuta-blue: var(--aobuta-blue);
+  --color-aobuta-red: var(--aobuta-red);
+  --color-aobuta-card: var(--aobuta-card);
+  --color-mygo: var(--mygo-blue);
+  --color-mygo-soft: var(--mygo-blue-soft);
+  --color-rose: var(--bandori-rose);
+  --color-rose-soft: var(--bandori-rose-soft);
+  --color-kanji: var(--pillar-kanji);
+  --color-vocab: var(--pillar-vocab);
+  --color-grammar: var(--pillar-grammar);
+  --color-reading: var(--pillar-reading);
+  --color-mastery: var(--pillar-mastery);
+  --font-serif: var(--font-newsreader), var(--font-mincho), Georgia, serif;
+  --font-jp: var(--font-mincho), "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-sans: var(--font-jakarta), "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--fg-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-sea-soft);
+  color: var(--fg-ink);
+}
+
+.eyecatch-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border-line) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-line) 45%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.aobuta-title-surface {
+  background-color: var(--aobuta-card);
+  background-image:
+    linear-gradient(to right, rgba(22, 88, 168, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 88, 168, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 38% 48% at 6% 34%, rgba(190, 238, 214, 0.28), transparent 70%),
+    radial-gradient(ellipse 34% 40% at 30% 8%, rgba(255, 246, 190, 0.26), transparent 70%),
+    radial-gradient(ellipse 36% 46% at 74% 14%, rgba(255, 200, 226, 0.26), transparent 70%),
+    radial-gradient(ellipse 34% 44% at 62% 62%, rgba(196, 224, 252, 0.28), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 92% 92%, rgba(255, 240, 200, 0.18), transparent 70%);
+  background-size: 8px 8px, 8px 8px, auto, auto, auto, auto, auto;
+}
+
+[data-theme="dusk"] .aobuta-title-surface {
+  background-image:
+    linear-gradient(to right, rgba(108, 168, 240, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(108, 168, 240, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 38% 48% at 6% 34%, rgba(109, 181, 155, 0.10), transparent 70%),
+    radial-gradient(ellipse 34% 40% at 30% 8%, rgba(224, 180, 110, 0.08), transparent 70%),
+    radial-gradient(ellipse 36% 46% at 74% 14%, rgba(236, 100, 117, 0.10), transparent 70%),
+    radial-gradient(ellipse 34% 44% at 62% 62%, rgba(108, 168, 240, 0.12), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 92% 92%, rgba(150, 130, 200, 0.08), transparent 70%);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mygo-notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    color-mix(in srgb, var(--mygo-blue) 12%, transparent) 27px,
+    color-mix(in srgb, var(--mygo-blue) 12%, transparent) 28px
+  );
+}
+
+ruby {
+  ruby-position: over;
+}
+
+ruby rt {
+  font-size: 0.54em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: currentColor;
+  opacity: 0.72;
+  user-select: none;
+}
+
+[lang="ja"] p,
+[lang="ja"] li {
+  line-height: 2;
+}
+
+.notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in srgb, var(--mygo-blue) 10%, transparent) 31px,
+    color-mix(in srgb, var(--mygo-blue) 10%, transparent) 32px
+  );
+}
+
+.jp-prose {
+  line-height: 2.15;
+}
