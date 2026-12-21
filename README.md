@@ -25,10 +25,10 @@ bun run build
 
 ## Deploy to Vercel (Single Project, Dual Domains)
 
-Vercel Functions use Bun 1.x. The JP API bundle includes only
-`data/processed/japanese.sqlite.gz` for the dictionary. The first query on
-each instance decompresses it into a read-only in-memory SQLite database.
-Later queries reuse that connection. Local development uses the raw SQLite file.
+The JP API bundle includes only `data/processed/japanese.sqlite.gz` for the
+dictionary. Bun opens it in memory. Node.js extracts it to a private temporary
+file and opens it read-only. Both runtimes reuse the connection on subsequent
+queries. Local development prefers the raw SQLite file when available.
 
 After rebuilding the dictionary, run `bun scripts/ensure-db.mjs --compress`
 and include the updated archive in the deployment. Use a source deployment

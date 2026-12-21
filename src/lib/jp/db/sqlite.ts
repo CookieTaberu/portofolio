@@ -9,7 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { isBunRuntime, openSqliteDatabase, type SqliteDatabase } from "./sqlite-driver";
+import { openSqliteDatabase, type SqliteDatabase } from "./sqlite-driver";
 import { LEARNER_SCHEMA_SQL } from "./learner-schema";
 import type { StrokePath } from "./types";
 
@@ -45,10 +45,13 @@ export function getCanonicalDbPath(): string {
   if (process.env.JP_CANONICAL_DB_PATH) {
     return path.resolve(process.env.JP_CANONICAL_DB_PATH);
   }
-  if (process.env.VERCEL === "1" && isBunRuntime()) {
-    return path.resolve(process.cwd(), "data/processed/japanese.sqlite.gz");
+  const raw = path.resolve(process.cwd(), "data/processed/japanese.sqlite");
+  const archive = `${raw}.gz`;
+  // The deployed bundle contains only the archive, regardless of runtime.
+  if (process.env.VERCEL === "1" || !fs.existsSync(raw)) {
+    if (fs.existsSync(archive)) return archive;
   }
-  return path.resolve(process.cwd(), "data/processed/japanese.sqlite");
+  return raw;
 }
 
 export function getLearnerDbPath(): string {

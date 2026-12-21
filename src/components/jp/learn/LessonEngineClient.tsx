@@ -9,7 +9,7 @@ import {
   type ExerciseItem,
   type ExerciseResponse,
 } from "@/lib/jp/engine";
-import { KanjiStrokeViewer } from "@/components/jp/kanji/KanjiStrokeViewer";
+import { StrokePreview } from "@/components/jp/kanji/StrokePreview";
 import {
   JpBadge,
   JpButton,
@@ -129,7 +129,6 @@ export function LessonEngineClient({
   const [step, setStep] = useState<LessonStep>("overview");
   const [itemTab, setItemTab] = useState<"kanji" | "vocab" | "grammar">("kanji");
   const [previewKanji, setPreviewKanji] = useState<LessonKanjiItem | null>(null);
-  const [previewStrokes, setPreviewStrokes] = useState<StrokePath[] | null>(null);
   const [grades, setGrades] = useState<Record<string, ExerciseGradeResult>>({});
   const [justCompleted, setJustCompleted] = useState(false);
 
@@ -162,26 +161,6 @@ export function LessonEngineClient({
 
     return () => controller.abort();
   }, [lessonId]);
-
-  useEffect(() => {
-    if (!previewKanji) {
-      setPreviewStrokes(null);
-      return;
-    }
-    const inline = previewKanji.strokes ?? previewKanji.strokeAsset?.strokes;
-    if (Array.isArray(inline) && inline.length > 0) {
-      setPreviewStrokes(inline);
-      return;
-    }
-    const controller = new AbortController();
-    fetchJpJson<{ available?: boolean; strokes?: StrokePath[] }>(
-      `/api/jp/stroke/${encodeURIComponent(previewKanji.character)}`,
-      controller.signal
-    )
-      .then((res) => setPreviewStrokes(res.available && Array.isArray(res.strokes) ? res.strokes : []))
-      .catch(() => setPreviewStrokes([]));
-    return () => controller.abort();
-  }, [previewKanji]);
 
   const kanjiItems = useMemo(
     () => asArray<LessonKanjiItem>(lesson?.items?.kanji ?? lesson?.kanji),
@@ -564,10 +543,9 @@ export function LessonEngineClient({
                     <JpSurface padding="md" className="lg:col-span-5 flex flex-col items-center gap-4">
                       {previewKanji ? (
                         <>
-                          <KanjiStrokeViewer
+                          <StrokePreview
                             character={previewKanji.character}
-                            strokes={previewStrokes}
-                            size="sm"
+                            inline={previewKanji.strokes ?? previewKanji.strokeAsset?.strokes}
                           />
                           <div className="w-full space-y-2 text-center border-t pt-3" style={{ borderColor: "var(--jp-border)" }}>
                             <div className="text-sm font-semibold" style={{ color: "var(--jp-text)" }}>

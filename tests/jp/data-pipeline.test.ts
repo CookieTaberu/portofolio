@@ -6,7 +6,6 @@ import {
   getCanonicalDbPath,
   renderSvgFromStrokes,
 } from "../../src/lib/jp/db/sqlite";
-import { isBunRuntime } from "../../src/lib/jp/db/sqlite-driver";
 import type { StrokePath } from "../../src/lib/jp/db/types";
 
 describe("data-pipeline: canonical japanese.sqlite integrity", () => {
@@ -16,9 +15,9 @@ describe("data-pipeline: canonical japanese.sqlite integrity", () => {
     closeAllDbs();
   });
 
-  it("reuses the canonical connection and selects the archive on Vercel Bun", () => {
+  it("reuses the canonical connection and selects the archive on Vercel", () => {
     assert.equal(getCanonicalDb(), db);
-    if (process.env.VERCEL === "1" && isBunRuntime() && !process.env.JP_CANONICAL_DB_PATH) {
+    if (process.env.VERCEL === "1" && !process.env.JP_CANONICAL_DB_PATH) {
       assert.match(getCanonicalDbPath(), /japanese\.sqlite\.gz$/);
     }
   });

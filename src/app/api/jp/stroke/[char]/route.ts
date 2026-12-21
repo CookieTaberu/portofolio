@@ -30,12 +30,14 @@ export async function GET(
       });
     }
 
-    return NextResponse.json(asset, { status: asset.available ? 200 : 200 });
+    return NextResponse.json(asset, {
+      headers: { "Cache-Control": asset.available ? "public, max-age=86400" : "no-store" },
+    });
   } catch (err) {
     console.error("[GET /api/jp/stroke/[char]]", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to load stroke asset." },
-      { status: 500 }
+      { error: "Could not load stroke data. Please try again." },
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

@@ -33,6 +33,8 @@ export interface KanjiStrokeViewerProps {
   size?: "sm" | "md" | "lg";
   /** Show compact control bar under canvas. */
   showControls?: boolean;
+  /** Increment on chart clicks, including a repeat click on the same glyph. */
+  playRequest?: number;
   className?: string;
 }
 
@@ -94,6 +96,7 @@ export function KanjiStrokeViewer({
   componentHighlights,
   size = "md",
   showControls = true,
+  playRequest = 0,
   className = "",
 }: KanjiStrokeViewerProps) {
   const safeStrokes = useMemo(() => (Array.isArray(strokes) ? strokes : []), [strokes]);
@@ -134,12 +137,14 @@ export function KanjiStrokeViewer({
   // Reset state cleanly when character / strokes change
   useEffect(() => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    setIsPlaying(false);
-    setAnimatingIndex(null);
+    const play = playRequest > 0 && totalStrokes > 0 &&
+      !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    setIsPlaying(play);
+    setAnimatingIndex(play ? 0 : null);
     setAnimProgress(0);
-    setCompletedCount(totalStrokes);
+    setCompletedCount(play ? 0 : totalStrokes);
     setActiveComponentId(null);
-  }, [character, totalStrokes]);
+  }, [character, totalStrokes, playRequest]);
 
   // Measure SVG stroke lengths after mount/update
   useEffect(() => {
@@ -221,7 +226,7 @@ export function KanjiStrokeViewer({
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [isPlaying, animatingIndex, completedCount, totalStrokes, speed, pathLengths, reducedMotion]);
+  }, [isPlaying, animatingIndex, completedCount, totalStrokes, speed, pathLengths, reducedMotion, playRequest]);
 
   const handleTogglePlay = useCallback(() => {
     if (totalStrokes === 0) return;

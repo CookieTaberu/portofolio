@@ -71,6 +71,7 @@ export function KanaChartView({ script, entries, extraFooter }: KanaChartViewPro
   const [section, setSection] = useState<ChartSectionKey>("all");
   const [selected, setSelected] = useState<CurriculumKanaEntry | null>(entries[0] ?? null);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [playRequest, setPlayRequest] = useState(0);
 
   const byChar = useMemo(() => {
     const map = new Map<string, CurriculumKanaEntry>();
@@ -102,6 +103,7 @@ export function KanaChartView({ script, entries, extraFooter }: KanaChartViewPro
 
   const handleSelect = (entry: CurriculumKanaEntry) => {
     setSelected(entry);
+    setPlayRequest((n) => n + 1);
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       setMobileDrawerOpen(true);
     }
@@ -518,7 +520,7 @@ export function KanaChartView({ script, entries, extraFooter }: KanaChartViewPro
 
         {/* Desktop Sticky KanjiVG Stroke Order Panel */}
         <aside className="hidden lg:block lg:col-span-4 lg:sticky lg:top-20">
-          {panelTarget && <KanaStrokePanel target={panelTarget} />}
+          {panelTarget && <KanaStrokePanel target={panelTarget} playRequest={playRequest} />}
         </aside>
       </div>
 
@@ -531,7 +533,7 @@ export function KanaChartView({ script, entries, extraFooter }: KanaChartViewPro
         side="right"
       >
         <div className="p-4">
-          {panelTarget && <KanaStrokePanel target={panelTarget} />}
+          {panelTarget && <KanaStrokePanel target={panelTarget} playRequest={playRequest} />}
         </div>
       </JpModalDrawer>
     </div>

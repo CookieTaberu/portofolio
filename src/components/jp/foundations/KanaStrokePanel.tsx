@@ -1,19 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import type { ComponentTreeNode, StrokePath } from "@/lib/jp/db/types";
-import { KanjiStrokeViewer } from "@/components/jp/kanji/KanjiStrokeViewer";
+import { StrokePreview } from "@/components/jp/kanji/StrokePreview";
 import { JpBadge, JpButton, IconX } from "@/components/jp/ui";
-
-export interface StrokeApiResponse {
-  available: boolean;
-  character: string;
-  strokeCount?: number;
-  viewBox?: string;
-  strokes?: StrokePath[];
-  componentTree?: ComponentTreeNode | null;
-  reason?: string;
-}
 
 export interface StrokePanelTarget {
   character: string;
@@ -29,19 +18,15 @@ export interface StrokePanelTarget {
 
 export function KanaStrokePanel({
   target,
+  playRequest = 0,
   onClose,
   className = "",
 }: {
   target: StrokePanelTarget;
+  playRequest?: number;
   onClose?: () => void;
   className?: string;
 }) {
-  const [state, setState] = useState<{
-    loading: boolean;
-    data: StrokeApiResponse | null;
-    error: string | null;
-  }>({ loading: true, data: null, error: null });
-
   const charChars = Array.from(target.character);
   const [activeGlyph, setActiveGlyph] = useState<string>(charChars[0] ?? target.character);
 
@@ -49,45 +34,6 @@ export function KanaStrokePanel({
     const first = Array.from(target.character)[0] ?? target.character;
     setActiveGlyph(first);
   }, [target.character]);
-
-  useEffect(() => {
-    let cancelled = false;
-    setState({ loading: true, data: null, error: null });
-
-    fetch(`/api/jp/stroke/${encodeURIComponent(activeGlyph)}`, { cache: "force-cache" })
-      .then(async (res) => {
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        return (await res.json()) as StrokeApiResponse;
-      })
-      .then((json) => {
-        if (!cancelled) {
-          setState({ loading: false, data: json, error: null });
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setState({
-            loading: false,
-            data: {
-              available: false,
-              character: activeGlyph,
-              reason: "Stroke endpoint is currently unreachable. Verified KanjiVG data loads automatically when /api/jp/stroke is active.",
-            },
-            error: null,
-          });
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [activeGlyph]);
-
-  const strokes = state.data?.available && Array.isArray(state.data.strokes)
-    ? state.data.strokes
-    : [];
 
   return (
     <div
@@ -166,34 +112,7 @@ export function KanaStrokePanel({
 
       {/* KanjiVG Viewer */}
       <div className="mt-4 flex flex-col items-center">
-        {state.loading ? (
-          <div
-            className="flex h-[220px] w-[220px] flex-col items-center justify-center gap-2 rounded-[8px] border"
-            style={{
-              backgroundColor: "var(--jp-surface-deep)",
-              borderColor: "var(--jp-border)",
-            }}
-          >
-            <span
-              className="jp-font-mincho text-5xl opacity-35"
-              style={{ color: "var(--jp-text)" }}
-              lang="ja"
-            >
-              {activeGlyph}
-            </span>
-            <span className="text-[11px]" style={{ color: "var(--jp-text-subtle)" }}>
-              Loading KanjiVG strokes…
-            </span>
-          </div>
-        ) : (
-          <KanjiStrokeViewer
-            character={activeGlyph}
-            strokes={strokes}
-            viewBox={state.data?.viewBox ?? "0 0 109 109"}
-            componentTree={state.data?.componentTree ?? null}
-            size="sm"
-          />
-        )}
+        <StrokePreview character={activeGlyph} playRequest={playRequest} />
       </div>
 
       {/* Metadata rows */}

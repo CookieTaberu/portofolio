@@ -6,8 +6,12 @@
  * `undefined` (never `null`) on no match across both runtimes.
  */
 
-import { readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { closeSync, openSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 
 export type SqliteParam = string | number | bigint | Uint8Array | null;
 
@@ -115,9 +119,30 @@ export function openSqliteDatabase(
       options?: { readOnly?: boolean }
     ) => NodeSqliteDatabase;
   };
-  const db = readOnly
-    ? new mod.DatabaseSync(dbPath, { readOnly: true })
-    : new mod.DatabaseSync(dbPath);
+  // node:sqlite needs a file. Only the cached, read-only dictionary may be
+  // extracted. A private file prevents other cold starts seeing a partial DB.
+  let temporaryPath: string | undefined;
+  let db: NodeSqliteDatabase;
+  if (readOnly && dbPath.endsWith(".gz")) {
+    const filename = join(tmpdir(), `jlpt-${randomUUID()}.sqlite`);
+    const fd = openSync(filename, "wx", 0o600);
+    try {
+      try {
+        writeFileSync(fd, gunzipSync(readFileSync(dbPath)));
+      } finally {
+        closeSync(fd);
+      }
+      db = new mod.DatabaseSync(filename, { readOnly: true });
+    } catch (error) {
+      unlinkSync(filename);
+      throw error;
+    }
+    // On Linux the open descriptor stays valid until SQLite closes it.
+    if (process.platform === "win32") temporaryPath = filename;
+    else unlinkSync(filename);
+  } else {
+    db = new mod.DatabaseSync(dbPath, { readOnly });
+  }
 
   return {
     exec(sql: string) {
@@ -128,6 +153,7 @@ export function openSqliteDatabase(
     },
     close() {
       db.close();
+      if (temporaryPath) unlinkSync(temporaryPath);
     },
   };
 }
