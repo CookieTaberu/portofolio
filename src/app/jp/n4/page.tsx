@@ -1,10 +1,5 @@
-import { LevelStudyWorkspace } from "@/components/jp/study/LevelStudyWorkspace";
-import { n4Data } from "@/data/jlpt/n4";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-  title: "JLPT N4 Stage",
-};
-
-export default function JpN4Page() {
-  return <LevelStudyWorkspace data={n4Data} />;
+export default function LegacyN4Redirect() {
+  redirect("/learn/n4");
 }

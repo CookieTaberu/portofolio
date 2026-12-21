@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { StudySettingsProvider } from "@/context/StudySettingsContext";
-import { SiteHeader } from "@/components/jp/layout/SiteHeader";
+import { JpPlatformProvider } from "@/context/JpPlatformContext";
+import { JpAppShell } from "@/components/jp/shell";
 
 export const metadata: Metadata = {
   title: {
-    default: "Maigo JLPT — Written N5 & N4 Study Log",
-    template: "%s | Maigo JLPT",
+    default: "道標 Michishirube — Text-Focused Japanese Learning (Foundations to N1)",
+    template: "%s | 道標 Michishirube",
   },
   description:
-    "Focused, written-only JLPT N5 and N4 trainer with separated level routes, Kanji traps, Vocab pairs, Grammar contrasts, Reading passages, Star-Order drills, and toggleable Furigana.",
+    "Text-focused Japanese learning and partial JLPT preparation platform guiding learners from Foundations (Hiragana, Katakana, Radicals) through N5, N4, N3, N2, and N1 with OpenJLPT, JMdict, KANJIDIC2, and KanjiVG.",
 };
 
 export default function JpStudyLayout({
@@ -17,11 +17,8 @@ export default function JpStudyLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="jp-study-scope min-h-screen w-full overflow-x-clip bg-paper text-ink">
-      <StudySettingsProvider>
-        <SiteHeader />
-        {children}
-      </StudySettingsProvider>
-    </div>
+    <JpPlatformProvider>
+      <JpAppShell>{children}</JpAppShell>
+    </JpPlatformProvider>
   );
 }

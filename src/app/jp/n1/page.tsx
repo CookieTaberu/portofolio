@@ -1,10 +1,5 @@
-import { ComingSoonLevelView } from "@/components/jp/study/ComingSoonLevelView";
-import { getLevelMeta } from "@/data/jlpt/registry";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-  title: "JLPT N1 Roadmap",
-};
-
-export default function JpN1Page() {
-  return <ComingSoonLevelView meta={getLevelMeta("n1")} />;
+export default function LegacyN1Redirect() {
+  redirect("/learn/n1");
 }

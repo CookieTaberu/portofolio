@@ -1,0 +1,174 @@
+{
+  "pipelineVersion": "1.0.0",
+  "generatedAt": "2026-12-21T03:59:33.864Z",
+  "jobId": "ingest_2026-12-21T03-58-57-064Z",
+  "elapsedMs": 43431,
+  "dbSizeBytes": 185585664,
+  "dbSizeMB": 176.99,
+  "stageTimingsMs": {
+    "stage1": 207,
+    "stage2": 1565,
+    "stage3": 3639,
+    "stage4": 24776,
+    "stage5": 1978,
+    "stage6": 727
+  },
+  "counts": {
+    "kana": 230,
+    "radicals": 50,
+    "kanjiTotal": 13108,
+    "kanjiJlpt": 2383,
+    "kanjiHistorical4Level": 2230,
+    "kanjiSupplementary": 172,
+    "kanjiReadings": 40502,
+    "kanjiMeanings": 24824,
+    "kanjiComponents": 36920,
+    "strokeAssetsTotal": 6984,
+    "strokeAssetsMatchedKanji": 6670,
+    "strokeAssetsHiragana": 90,
+    "strokeAssetsKatakana": 94,
+    "vocabularyTotal": 211308,
+    "vocabularyJlptCore": 7691,
+    "vocabularySynthetic": 11,
+    "vocabularyWrittenForms": 222854,
+    "vocabularyReadings": 255016,
+    "vocabularySenses": 243933,
+    "vocabularySensesWithIdGloss": 0,
+    "vocabularyIndLsourceTags": 6,
+    "vocabularyKanjiRelations": 11149,
+    "grammarTotal": 526,
+    "grammarFormations": 526,
+    "grammarComparisons": 8,
+    "exampleSentencesTotal": 15244,
+    "exampleSentencesVocab": 13718,
+    "exampleSentencesGrammar": 1526,
+    "readingPassages": 18,
+    "questions": 54,
+    "courses": 6,
+    "units": 99,
+    "lessons": 794,
+    "maxTargetsPerLesson": 22,
+    "learningTargets": 10906,
+    "curriculumAssignments": 10906,
+    "prerequisiteRelations": 27,
+    "assessments": 11,
+    "assessmentSections": 20,
+    "importIssuesTotal": 153
+  },
+  "fts5Counts": {
+    "vocabularyFts": 211308,
+    "kanjiFts": 13108,
+    "grammarFts": 526
+  },
+  "jlptBreakdown": {
+    "N5": {
+      "vocab": 669,
+      "kanji": 84,
+      "grammar": 81,
+      "readings": 4
+    },
+    "N4": {
+      "vocab": 626,
+      "kanji": 169,
+      "grammar": 98,
+      "readings": 4
+    },
+    "N3": {
+      "vocab": 1628,
+      "kanji": 387,
+      "grammar": 101,
+      "readings": 4
+    },
+    "N2": {
+      "vocab": 1728,
+      "kanji": 398,
+      "grammar": 123,
+      "readings": 3
+    },
+    "N1": {
+      "vocab": 3040,
+      "kanji": 1345,
+      "grammar": 123,
+      "readings": 3
+    }
+  },
+  "sampleFtsQueries": [
+    {
+      "table": "vocabulary_fts",
+      "query": "taberu",
+      "hitCount": 1
+    },
+    {
+      "table": "vocabulary_fts",
+      "query": "library",
+      "hitCount": 174
+    },
+    {
+      "table": "kanji_fts",
+      "query": "sun",
+      "hitCount": 24
+    },
+    {
+      "table": "grammar_fts",
+      "query": "topic",
+      "hitCount": 8
+    }
+  ],
+  "qualityChecks": [
+    {
+      "name": "fts5_parity",
+      "passed": true,
+      "details": "vocab 211308/211308, kanji 13108/13108, grammar 526/526"
+    },
+    {
+      "name": "no_duplicate_keys",
+      "passed": true,
+      "details": "dupKanji=0, dupGrammarSlugs=0"
+    },
+    {
+      "name": "vocab_readings_and_meanings_present",
+      "passed": true,
+      "details": "missingReading=0, missingMeaning=0"
+    },
+    {
+      "name": "no_broken_jmdict_refs",
+      "passed": true,
+      "details": "brokenJlptVocab=0, synthetic=11"
+    },
+    {
+      "name": "required_kanjivg_assets",
+      "passed": true,
+      "details": "日=true, あ=true, ア=true, jlptKanjiWithStroke=2383/2383"
+    },
+    {
+      "name": "dag_acyclic",
+      "passed": true,
+      "details": "edges=27, nodes=41, acyclic=true"
+    },
+    {
+      "name": "zero_audio_tables",
+      "passed": true,
+      "details": "0 audio/listening/TTS/STT/speaking tables"
+    },
+    {
+      "name": "sample_fts5_hits",
+      "passed": true,
+      "details": "vocabulary_fts:\"taberu\"=1, vocabulary_fts:\"library\"=174, kanji_fts:\"sun\"=24, grammar_fts:\"topic\"=8"
+    },
+    {
+      "name": "jlpt_bite_sized_lessons",
+      "passed": true,
+      "details": "maxJlptLesson=n3_u14_l01 (22 targets), maxAll=found_u04_l02 (52)"
+    }
+  ],
+  "manifestSummary": {
+    "jmdictCreatedDate": null,
+    "jmdictDtdEntities": 266,
+    "kanjidicVersion": "2026-355",
+    "kanjidicCreatedDate": "2026-12-21",
+    "kanjivgCommit": "9b39713b8901dbd8ac7fc69d27935168e3e44553",
+    "kanjivgTotalSvgFiles": 11941,
+    "openjlptVersion": "0.3.0",
+    "openjlptCommit": "0d1d3410bec90bd4098a7c72de820543cb4f707c"
+  }
+}

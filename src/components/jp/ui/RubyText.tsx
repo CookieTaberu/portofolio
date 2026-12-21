@@ -1,16 +1,21 @@
 "use client";
 
 import React from "react";
-import { useStudySettings } from "@/context/StudySettingsContext";
+import { useJpPlatformOptional } from "@/context/JpPlatformContext";
 
 export interface RubyTextProps {
+  /** Text supporting inline `{漢字|かんじ}` furigana markup. */
   text: string;
+  /** Always show furigana regardless of global toggle. */
   forceFurigana?: boolean;
+  /** Explicit override for furigana visibility. */
+  showFurigana?: boolean;
   className?: string;
 }
 
 const RUBY_TOKEN_REGEX = /\{([^{}|]+)\|([^{}|]+)\}/g;
 
+/** Strip `{漢字|かんじ}` markup down to plain base text `{漢字|かんじ}` → `漢字`. */
 export function stripRuby(text: string): string {
   return text.replace(RUBY_TOKEN_REGEX, "$1");
 }
@@ -50,13 +55,27 @@ function parseRubyNodes(text: string, showFurigana: boolean): React.ReactNode[] 
   return nodes;
 }
 
+/**
+ * Semantic `<ruby>` renderer for `{漢字|かんじ}` inline markup.
+ *
+ * Automatically honors `JpPlatformContext.showFurigana` when mounted inside
+ * `<JpPlatformProvider>`, or explicit `showFurigana` / `forceFurigana` props.
+ */
 export function RubyText({
   text,
   forceFurigana = false,
+  showFurigana: showFuriganaProp,
   className,
 }: RubyTextProps) {
-  const { showFurigana } = useStudySettings();
-  const visible = forceFurigana || showFurigana;
+  const platform = useJpPlatformOptional();
+  const visible = forceFurigana
+    ? true
+    : showFuriganaProp !== undefined
+      ? showFuriganaProp
+      : platform
+        ? platform.showFurigana
+        : true;
+
   const content = React.useMemo(() => parseRubyNodes(text, visible), [text, visible]);
 
   return (
