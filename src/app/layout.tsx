@@ -67,7 +67,7 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function() {
   var root = document.documentElement;
-  var isJp = location.hostname.indexOf("jp.") === 0;
+  var isJp = location.hostname.startsWith("jlpt.") || location.hostname.startsWith("jp.");
   try {
     if (isJp) {
       var jpTheme = localStorage.getItem("jp_study_theme");

@@ -6,13 +6,10 @@ import type {
   RotationTrack,
 } from "@/types/portfolio";
 
+import { studyOrigin as jpStudyUrl } from "@/lib/jp/routing";
+
 // Personal mobile phone number is intentionally omitted from public source
 // files for anti-spam privacy on a public custom domain.
-
-const jpStudyUrl = (
-  process.env.NEXT_PUBLIC_JP_STUDY_URL || "https://jp.tatak.dev"
-).replace(/\/+$/, "");
-
 const shared = {
   name: "Tatak Asfarian Kurniadi",
   shortName: "Tatak A. Kurniadi",
@@ -507,12 +504,12 @@ const en: PortfolioContent = {
     welcomeEyebrow: "INDEX // SEKAIPEDIA-INSPIRED PORTAL",
     welcomeTitle: "Welcome to Tatak's web archive",
     welcomeBody:
-      "A compact front-page directory linking the main full-stack portfolio at /home with the separate written-only JLPT N5 & N4 study notebook on the jp.* subdomain.",
+      "A compact front-page directory linking the main full-stack portfolio at /home with the separate written-only JLPT N5 & N4 study notebook on the jlpt.* subdomain.",
     collabBadge: "AoButa × Bandori / It's MyGO!!!!!",
     enterPortfolioCta: "Enter Portfolio (/home)",
-    openJpStudyCta: "Open JLPT Study (jp.*)",
+    openJpStudyCta: "Open JLPT Study (jlpt.*)",
     stats: [
-      { label: "Web Spaces", value: "2", sub: "/home + jp.*" },
+      { label: "Web Spaces", value: "2", sub: "/home + jlpt.*" },
       { label: "Shipped Systems", value: "4", sub: "Full-Stack / API / ML" },
       { label: "Languages", value: "3", sub: "ID / EN / Learning JP" },
       { label: "JLPT Written Traps", value: "76", sub: "N5 (37) + N4 (39)" },
@@ -658,12 +655,12 @@ const en: PortfolioContent = {
       },
       {
         code: "SPACE.02",
-        title: "Maigo JLPT (jp.*)",
+        title: "Maigo JLPT (jlpt.*)",
         inspiration: "BanG Dream! Girls Band Party! × It's MyGO!!!!!",
         tone: "rose",
         summary:
           "Live-house study notebook built exclusively for written JLPT N5 & N4 traps, structured drills, and live furigana toggling — no listening section.",
-        ctaLabel: "Open jp.*",
+        ctaLabel: "Open jlpt.*",
         href: jpStudyUrl,
         external: true,
       },
@@ -1065,12 +1062,12 @@ const id: PortfolioContent = {
     welcomeEyebrow: "INDEKS // PORTAL GAYA SEKAIPEDIA",
     welcomeTitle: "Selamat datang di arsip web Tatak",
     welcomeBody:
-      "Direktori halaman depan yang ringkas untuk menghubungkan portofolio full-stack utama di /home dengan buku catatan belajar tertulis JLPT N5 & N4 di subdomain jp.*.",
+      "Direktori halaman depan yang ringkas untuk menghubungkan portofolio full-stack utama di /home dengan buku catatan belajar tertulis JLPT N5 & N4 di subdomain jlpt.*.",
     collabBadge: "AoButa × Bandori / It's MyGO!!!!!",
     enterPortfolioCta: "Masuk Portofolio (/home)",
-    openJpStudyCta: "Buka Studi JLPT (jp.*)",
+    openJpStudyCta: "Buka Studi JLPT (jlpt.*)",
     stats: [
-      { label: "Ruang Web", value: "2", sub: "/home + jp.*" },
+      { label: "Ruang Web", value: "2", sub: "/home + jlpt.*" },
       { label: "Sistem Dirilis", value: "4", sub: "Full-Stack / API / ML" },
       { label: "Bahasa", value: "3", sub: "ID / EN / Belajar JP" },
       { label: "Jebakan JLPT", value: "76", sub: "N5 (37) + N4 (39)" },
@@ -1216,12 +1213,12 @@ const id: PortfolioContent = {
       },
       {
         code: "SPACE.02",
-        title: "Maigo JLPT (jp.*)",
+        title: "Maigo JLPT (jlpt.*)",
         inspiration: "BanG Dream! Girls Band Party! × It's MyGO!!!!!",
         tone: "rose",
         summary:
           "Buku catatan live-house khusus jebakan tertulis JLPT N5 & N4, latihan terstruktur, dan tombol furigana langsung — tanpa bagian menyimak.",
-        ctaLabel: "Buka jp.*",
+        ctaLabel: "Buka jlpt.*",
         href: jpStudyUrl,
         external: true,
       },
@@ -1620,12 +1617,12 @@ const ja: PortfolioContent = {
     welcomeEyebrow: "INDEX // セカイペディア{風|ふう}ポータル",
     welcomeTitle: "タタクのWebアーカイブへようこそ",
     welcomeBody:
-      "/home のフルスタック{制作|せいさく}ポートフォリオと、jp.* サブドメインの{筆記|ひっき}{特化|とっか}型 JLPT N5・N4 学習ノートをつなぐ、コンパクトなトップ{案内|あんない}ページです。",
+      "/home のフルスタック{制作|せいさく}ポートフォリオと、jlpt.* サブドメインの{筆記|ひっき}{特化|とっか}型 JLPT N5・N4 学習ノートをつなぐ、コンパクトなトップ{案内|あんない}ページです。",
     collabBadge: "青ブタ × バンドリ / It's MyGO!!!!!",
     enterPortfolioCta: "ポートフォリオへ (/home)",
-    openJpStudyCta: "JLPT学習へ (jp.*)",
+    openJpStudyCta: "JLPT学習へ (jlpt.*)",
     stats: [
-      { label: "Web{空間|くうかん}", value: "2", sub: "/home + jp.*" },
+      { label: "Web{空間|くうかん}", value: "2", sub: "/home + jlpt.*" },
       { label: "{公開|こうかい}システム", value: "4", sub: "Full-Stack / API / ML" },
       { label: "言語", value: "3", sub: "ID / EN / 日本語勉強中" },
       { label: "JLPT{筆記|ひっき}{注意点|ちゅういてん}", value: "76", sub: "N5 (37) + N4 (39)" },
@@ -1771,12 +1768,12 @@ const ja: PortfolioContent = {
       },
       {
         code: "SPACE.02",
-        title: "Maigo JLPT (jp.*)",
+        title: "Maigo JLPT (jlpt.*)",
         inspiration: "バンドリ！ガルパ × It's MyGO!!!!!",
         tone: "rose",
         summary:
           "JLPT N5・N4 の{筆記|ひっき}{問題|もんだい}だけに{特化|とっか}したライブハウス{風|ふう}学習ノート。{聴解|ちょうかい}なし・ふりがな{切替|きりかえ}{対応|たいおう}です。",
-        ctaLabel: "jp.* を開く",
+        ctaLabel: "jlpt.* を開く",
         href: jpStudyUrl,
         external: true,
       },

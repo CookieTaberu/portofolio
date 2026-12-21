@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useJpPlatform } from "@/context/JpPlatformContext";
+import { publicStudyPath } from "@/lib/jp/routing";
 
 interface NavItem {
   label: string;
@@ -22,15 +23,11 @@ const FOUNDATIONS_NAV_ITEMS: readonly NavItem[] = [
 ];
 
 export function FoundationsNav({ className = "" }: { className?: string }) {
-  const pathname = usePathname();
+  const pathname = publicStudyPath(usePathname());
   const { jpHref } = useJpPlatform();
 
   const isActive = (item: NavItem) => {
-    const href = jpHref(item.path);
-    if (item.exact) {
-      return pathname === href || pathname === item.path;
-    }
-    return pathname === href || pathname.startsWith(`${href}/`) || pathname === item.path;
+    return pathname === item.path || (!item.exact && pathname.startsWith(`${item.path}/`));
   };
 
   return (

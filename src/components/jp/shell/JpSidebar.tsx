@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { CourseId } from "@/lib/jp/db/types";
 import { useJpPlatform } from "@/context/JpPlatformContext";
+import { publicStudyPath } from "@/lib/jp/routing";
 import { COURSE_META, COURSE_ORDER } from "@/components/jp/ui/JpBadge";
 import {
   CompassMark,
@@ -44,20 +45,12 @@ export interface JpSidebarProps {
   onCloseMobile?: () => void;
 }
 
-function stripBasePath(pathname: string, basePath: string): string {
-  if (!basePath) return pathname || "/";
-  if (pathname === basePath) return "/";
-  if (pathname.startsWith(`${basePath}/`)) return pathname.slice(basePath.length);
-  return pathname;
-}
-
 export function JpSidebar({ mobileOpen = false, onCloseMobile }: JpSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const {
     activeCourse,
     setActiveCourse,
-    basePath,
     jpHref,
     getDueCount,
     getUnresolvedMistakeCount,
@@ -67,7 +60,7 @@ export function JpSidebar({ mobileOpen = false, onCloseMobile }: JpSidebarProps)
   const [courseMenuOpen, setCourseMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const normalizedPath = stripBasePath(pathname ?? "/", basePath);
+  const normalizedPath = publicStudyPath(pathname ?? "/");
   const routeCourseMatch = normalizedPath.match(/^\/learn\/(n[1-5])(?:\/|$)/i);
   const routeCourse: CourseId | null = routeCourseMatch
     ? (routeCourseMatch[1].toLowerCase() as CourseId)

@@ -18,7 +18,7 @@ export function SiteHeader() {
   );
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hostname === "jp.localhost") {
+    if (["jlpt.localhost", "jp.localhost"].includes(window.location.hostname)) {
       const port = window.location.port ? `:${window.location.port}` : "";
       setPortalHref(`http://localhost${port}`);
     }

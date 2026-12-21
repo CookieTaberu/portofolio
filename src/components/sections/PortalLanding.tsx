@@ -13,6 +13,7 @@ import {
   stripRuby,
 } from "@/components/ui";
 import { useLocale } from "@/context/LocaleContext";
+import { studyOrigin } from "@/lib/jp/routing";
 import type { PortalTone } from "@/types/portfolio";
 
 const toneTextClasses: Record<PortalTone, string> = {
@@ -57,7 +58,7 @@ export function PortalLanding() {
   const { profile, portal, motto, featuredRotation } = content;
   const { hero, contact } = content.ui;
 
-  const baseJpStudyUrl = portal.collabCards[1]?.href || "https://jp.tatak.dev";
+  const baseJpStudyUrl = portal.collabCards[1]?.href || studyOrigin;
   const [jpStudyUrl, setJpStudyUrl] = useState<string>(baseJpStudyUrl);
 
   useEffect(() => {
@@ -68,7 +69,7 @@ export function PortalLanding() {
         window.location.hostname === "127.0.0.1")
     ) {
       const port = window.location.port ? `:${window.location.port}` : "";
-      setJpStudyUrl(`http://jp.localhost${port}`);
+      setJpStudyUrl(`http://jlpt.localhost${port}`);
     }
   }, []);
 

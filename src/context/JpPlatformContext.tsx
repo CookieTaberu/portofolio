@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
+import { hasJpPrefix } from "@/lib/jp/routing";
 import {
   buildRecommendations,
   classifyMistakeCategory,
@@ -383,11 +384,15 @@ function sanitizeArray<T>(raw: unknown): T[] {
   return Array.isArray(raw) ? (raw as T[]) : [];
 }
 
-function computeBasePath(pathname: string | null): string {
-  if (pathname && (pathname === "/jp" || pathname.startsWith("/jp/"))) {
-    return "/jp";
-  }
-  return "";
+function useStudyBasePath() {
+  // Static HTML sees the internal rewrite. Only a visible /jp on a preview
+  // or local host should add that prefix to links after hydration.
+  const pathname = usePathname();
+  const [basePath, setBasePath] = useState("");
+  useEffect(() => {
+    setBasePath(hasJpPrefix(window.location.pathname) ? "/jp" : "");
+  }, [pathname]);
+  return basePath;
 }
 
 function joinJpHref(basePath: string, path: string): string {
@@ -496,8 +501,7 @@ export function JpPlatformProvider({
   children: ReactNode;
   initialCourse?: CourseId;
 }) {
-  const pathname = usePathname();
-  const basePath = useMemo(() => computeBasePath(pathname), [pathname]);
+  const basePath = useStudyBasePath();
 
   const jpHref = useCallback(
     (path: string) => joinJpHref(basePath, path),
@@ -1459,7 +1463,7 @@ export function useJpPlatformOptional(): JpPlatformContextValue | null {
 
 export function useJpHref(): (path: string) => string {
   const ctx = useContext(JpPlatformContext);
-  const pathname = usePathname();
-  const basePath = ctx ? ctx.basePath : computeBasePath(pathname);
-  return useCallback((path: string) => joinJpHref(basePath, path), [basePath]);
+  const basePath = useStudyBasePath();
+  const fallback = useCallback((path: string) => joinJpHref(basePath, path), [basePath]);
+  return ctx?.jpHref ?? fallback;
 }
