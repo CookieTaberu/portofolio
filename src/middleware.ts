@@ -28,7 +28,7 @@ export function middleware(request: NextRequest) {
   }
 
   const url = request.nextUrl.clone();
-  url.pathname = pathname === "/" ? "/jp" : `/jp${pathname}`;
+  url.pathname = pathname === "/" ? "/jlpt" : `/jlpt${pathname}`;
   return NextResponse.rewrite(url);
 }
 
