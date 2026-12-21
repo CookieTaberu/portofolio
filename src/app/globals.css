@@ -228,3 +228,141 @@ ruby rt {
 .jp-prose {
   line-height: 2.15;
 }
+
+/* ============================================================================
+ * MyGO!!!!!-Inspired Japanese Learning Platform Tokens (.jp-platform-scope)
+ * Reflective, calm, subdued urban blue with restrained course accents.
+ * ============================================================================ */
+
+.jp-platform-scope {
+  color-scheme: dark;
+  --jp-bg: #0D1421;
+  --jp-sidebar: #141E2D;
+  --jp-surface: #1C2A3C;
+  --jp-surface-hover: #23344A;
+  --jp-surface-deep: #0A101B;
+  --jp-border: rgba(156, 170, 188, 0.16);
+  --jp-border-strong: rgba(145, 184, 222, 0.34);
+  --jp-blue: #6587B5;
+  --jp-blue-hi: #91B8DE;
+  --jp-blue-soft: rgba(101, 135, 181, 0.16);
+  --jp-text: #E5EAF0;
+  --jp-text-muted: #9CAABC;
+  --jp-text-subtle: #7A899D;
+  --jp-pink: #C997B1;
+  --jp-pink-soft: rgba(201, 151, 177, 0.14);
+  --jp-success: #91B3A4;
+  --jp-success-soft: rgba(145, 179, 164, 0.15);
+  --jp-error: #CF8490;
+  --jp-error-soft: rgba(207, 132, 144, 0.15);
+  --jp-warn: #D4B483;
+  --jp-warn-soft: rgba(212, 180, 131, 0.14);
+
+  /* Course accents (original progression) */
+  --jp-course-foundations: #DFE6F0;
+  --jp-course-n5: #8AB8E6;
+  --jp-course-n4: #7E8CE0;
+  --jp-course-n3: #C997B1;
+  --jp-course-n2: #7AB3AD;
+  --jp-course-n1: #9A86D9;
+  --jp-accent: var(--jp-blue-hi);
+
+  /* Map existing Tailwind semantic vars cleanly inside platform scope */
+  --bg-paper: var(--jp-bg);
+  --bg-surface: var(--jp-sidebar);
+  --bg-card: var(--jp-surface);
+  --fg-ink: var(--jp-text);
+  --fg-muted: var(--jp-text-muted);
+  --fg-subtle: var(--jp-text-subtle);
+  --border-line: var(--jp-border);
+  --border-strong: var(--jp-border-strong);
+  --mygo-blue: var(--jp-blue-hi);
+  --mygo-blue-soft: var(--jp-blue-soft);
+
+  background-color: var(--jp-bg);
+  color: var(--jp-text);
+  font-family: var(--font-jakarta), "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+}
+
+.jp-platform-scope[data-course="foundations"] { --jp-accent: var(--jp-course-foundations); }
+.jp-platform-scope[data-course="n5"] { --jp-accent: var(--jp-course-n5); }
+.jp-platform-scope[data-course="n4"] { --jp-accent: var(--jp-course-n4); }
+.jp-platform-scope[data-course="n3"] { --jp-accent: var(--jp-course-n3); }
+.jp-platform-scope[data-course="n2"] { --jp-accent: var(--jp-course-n2); }
+.jp-platform-scope[data-course="n1"] { --jp-accent: var(--jp-course-n1); }
+
+/* Optional light paper reading mode when toggled */
+[data-theme="day"] .jp-platform-scope {
+  color-scheme: light;
+  --jp-bg: #F3F5F8;
+  --jp-sidebar: #EAEEF4;
+  --jp-surface: #FFFFFF;
+  --jp-surface-hover: #F0F4F8;
+  --jp-surface-deep: #E4E9F0;
+  --jp-border: rgba(24, 34, 47, 0.12);
+  --jp-border-strong: rgba(54, 92, 138, 0.35);
+  --jp-blue: #3F689C;
+  --jp-blue-hi: #2E527F;
+  --jp-blue-soft: rgba(63, 104, 156, 0.10);
+  --jp-text: #16202C;
+  --jp-text-muted: #4A5A6E;
+  --jp-text-subtle: #6D7C8F;
+  --jp-pink: #9E5E80;
+  --jp-pink-soft: rgba(158, 94, 128, 0.10);
+  --jp-success: #3E735D;
+  --jp-success-soft: rgba(62, 115, 93, 0.10);
+  --jp-error: #A64656;
+  --jp-error-soft: rgba(166, 70, 86, 0.10);
+  --jp-warn: #946A2B;
+  --jp-warn-soft: rgba(148, 106, 43, 0.10);
+  --jp-course-foundations: #475569;
+  --jp-course-n5: #2B6CB0;
+  --jp-course-n4: #4353B3;
+  --jp-course-n3: #9E5E80;
+  --jp-course-n2: #2C7A7B;
+  --jp-course-n1: #5B46A8;
+}
+
+.jp-platform-notebook {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 35px,
+      color-mix(in srgb, var(--jp-blue) 9%, transparent) 35px,
+      color-mix(in srgb, var(--jp-blue) 9%, transparent) 36px
+    );
+}
+
+.jp-platform-grain {
+  background-image: radial-gradient(rgba(145, 184, 222, 0.045) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.jp-font-mincho {
+  font-family: var(--font-mincho), "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+.jp-font-jp {
+  font-family: "Noto Sans JP", var(--font-jakarta), "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+}
+
+.jp-furigana-off ruby rt {
+  display: none;
+}
+
+.jp-platform-scope :focus-visible {
+  outline: 2px solid var(--jp-blue-hi);
+  outline-offset: 2px;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .jp-platform-scope *,
+  .jp-platform-scope *::before,
+  .jp-platform-scope *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

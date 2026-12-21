@@ -1,0 +1,73 @@
+{
+  "pipelineVersion": "1.0.0",
+  "generatedAt": "2026-12-21T03:58:57.492Z",
+  "jobId": "ingest_2026-12-21T03-58-57-064Z",
+  "sources": {
+    "jmdict": {
+      "path": "japanese/JMdict.gz",
+      "sha256": "769624b9d853e96d56e2294b348a34a111d1d333e0fc46ee7a58d3d0b1d2d56b",
+      "byteSize": 21641810,
+      "createdDate": "2025-03-29",
+      "licenseId": "lic_cc_by_sa_4"
+    },
+    "kanjidic2": {
+      "path": "japanese/kanjidic2.xml.gz",
+      "sha256": "76a1a630acb471208e3077938f962753cf0712749f82ed4f0a8edfc6cba5f6a8",
+      "byteSize": 1488574,
+      "databaseVersion": "2026-355",
+      "createdDate": "2026-12-21",
+      "licenseId": "lic_cc_by_sa_4"
+    },
+    "kanjivg": {
+      "path": "japanese/kanjivg",
+      "commitHash": "9b39713b8901dbd8ac7fc69d27935168e3e44553",
+      "indexSha256": "8a9686f4cda0188d926ddcd4010eda521630f5f40de8b9c308bb8892923136c9",
+      "indexBytes": 301410,
+      "baseCharCount": 6984,
+      "totalSvgFiles": 11941,
+      "licenseId": "lic_cc_by_sa_3"
+    },
+    "openjlpt": {
+      "path": "japanese/OpenJLPT",
+      "version": "0.3.0",
+      "commitHash": "0d1d3410bec90bd4098a7c72de820543cb4f707c",
+      "metaSha256": "9d4cc0f17ed9ad6c3a1a10fdae19472f898f7b2a690c9962049657e49e2b64d2",
+      "metaBytes": 951,
+      "licenseId": "lic_cc_by_sa_4",
+      "counts": {
+        "vocab": {
+          "N5": 674,
+          "N4": 630,
+          "N3": 1659,
+          "N2": 1778,
+          "N1": 3070,
+          "total": 7811
+        },
+        "kanji": {
+          "N5": 84,
+          "N4": 169,
+          "N3": 387,
+          "N2": 398,
+          "N1": 1345,
+          "total": 2383
+        },
+        "grammar": {
+          "N5": 81,
+          "N4": 98,
+          "N3": 101,
+          "N2": 123,
+          "N1": 123,
+          "total": 526
+        }
+      }
+    },
+    "tatoeba": {
+      "note": "Embedded inside OpenJLPT vocabulary JSON example sentences via tatoeba_id.",
+      "licenseId": "lic_cc_by_2_fr"
+    },
+    "original": {
+      "note": "Original Foundations curriculum, 8 grammar comparisons, 18 graded reading passages, and mock exam blueprints.",
+      "licenseId": "lic_original_mit"
+    }
+  }
+}

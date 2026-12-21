@@ -39,3 +39,18 @@ Thumbs.db
 *.pem
 
 /japanese
+/data/staging
+/data/learner
+/data/processed/*.sqlite-shm
+/data/processed/*.sqlite-wal
+/data/processed/japanese.sqlite
+.vercel
+.env*
+
+data/processed/japanese.sqlite
+
+**/data/processed/*.sqlite
+
+**/data/processed/*.sqlite-wal
+
+**/data/processed/*.sqlite-shm

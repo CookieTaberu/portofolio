@@ -71,7 +71,7 @@ const themeInitScript = `
   try {
     if (isJp) {
       var jpTheme = localStorage.getItem("jp_study_theme");
-      root.dataset.theme = jpTheme === "night" ? "night" : "day";
+      root.dataset.theme = jpTheme === "day" ? "day" : "night";
     } else {
       var stored = localStorage.getItem("theme");
       root.dataset.theme = stored === "dusk" ? "dusk" : "day";
@@ -114,7 +114,7 @@ export default function RootLayout({
         {/* Loaded via stylesheet to avoid next/font/google hanging on 360+ CJK unicode slices */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600&display=swap"
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
